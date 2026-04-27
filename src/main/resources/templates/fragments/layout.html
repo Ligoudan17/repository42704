@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>培训管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #858796;
+            --success-color: #1cc88a;
+            --info-color: #36b9cc;
+            --warning-color: #f6c23e;
+            --danger-color: #e74a3b;
+            --light-color: #f8f9fc;
+            --dark-color: #5a5c69;
+        }
+
+        body {
+            background-color: #f8f9fc;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            z-index: 1000;
+        }
+
+        .sidebar-brand {
+            height: 4.375rem;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            letter-spacing: .05rem;
+            color: #fff;
+        }
+
+        .sidebar-brand-icon i {
+            font-size: 2rem;
+        }
+
+        .sidebar-divider {
+            margin: 0 1rem 1rem;
+            border-top: 1px solid rgba(255,255,255,.15);
+        }
+
+        .sidebar-heading {
+            text-align: left;
+            padding: 0 1rem;
+            font-weight: 800;
+            font-size: .65rem;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.4);
+            margin-bottom: .5rem;
+        }
+
+        .nav-item .nav-link {
+            color: rgba(255,255,255,.8);
+            padding: .75rem 1rem;
+            font-weight: 600;
+            border-radius: .35rem;
+            margin: 0 .5rem;
+        }
+
+        .nav-item .nav-link:hover,
+        .nav-item .nav-link.active {
+            color: #fff;
+            background-color: rgba(255,255,255,.1);
+        }
+
+        .nav-item .nav-link i {
+            margin-right: .5rem;
+            font-size: .85rem;
+        }
+
+        #content-wrapper {
+            background-color: #f8f9fc;
+            width: 100%;
+            overflow-x: hidden;
+            margin-left: 250px;
+        }
+
+        .topbar {
+            height: 4.375rem;
+            background-color: #fff;
+            box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15);
+            z-index: 100;
+        }
+
+        .topbar .nav-link {
+            color: #858796;
+        }
+
+        .card {
+            border: 1px solid #e3e6f0;
+            border-radius: .35rem;
+            box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15);
+        }
+
+        .card-header {
+            padding: .75rem 1.25rem;
+            margin-bottom: 0;
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0;
+            font-weight: 700;
+            color: #4e73df;
+        }
+
+        .btn-primary {
+            background-color: #4e73df;
+            border-color: #4e73df;
+        }
+
+        .btn-primary:hover {
+            background-color: #224abe;
+            border-color: #224abe;
+        }
+
+        .btn-success {
+            background-color: #1cc88a;
+            border-color: #1cc88a;
+        }
+
+        .btn-danger {
+            background-color: #e74a3b;
+            border-color: #e74a3b;
+        }
+
+        .btn-warning {
+            background-color: #f6c23e;
+            border-color: #f6c23e;
+        }
+
+        .btn-info {
+            background-color: #36b9cc;
+            border-color: #36b9cc;
+        }
+
+        .text-primary { color: #4e73df !important; }
+        .text-success { color: #1cc88a !important; }
+        .text-info { color: #36b9cc !important; }
+        .text-warning { color: #f6c23e !important; }
+        .text-danger { color: #e74a3b !important; }
+        .text-secondary { color: #858796 !important; }
+
+        .bg-primary { background-color: #4e73df !important; }
+        .bg-success { background-color: #1cc88a !important; }
+        .bg-info { background-color: #36b9cc !important; }
+        .bg-warning { background-color: #f6c23e !important; }
+        .bg-danger { background-color: #e74a3b !important; }
+
+        .table {
+            color: #5a5c69;
+        }
+
+        .table thead th {
+            border-bottom: 2px solid #e3e6f0;
+            font-weight: 700;
+            color: #4e73df;
+        }
+
+        .form-control:focus {
+            border-color: #bac8f3;
+            box-shadow: 0 0 0 .2rem rgba(78,115,223,.25);
+        }
+
+        .alert {
+            border: 1px solid transparent;
+            border-radius: .35rem;
+        }
+
+        .alert-success {
+            color: #155724;
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+
+        .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .alert-info {
+            color: #0c5460;
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+        }
+
+        .alert-warning {
+            color: #856404;
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+        }
+
+        .badge {
+            padding: .5em .6em;
+            font-size: 75%;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: .35rem;
+        }
+
+        .badge-primary { background-color: #4e73df; }
+        .badge-success { background-color: #1cc88a; }
+        .badge-info { background-color: #36b9cc; }
+        .badge-warning { background-color: #f6c23e; }
+        .badge-danger { background-color: #e74a3b; }
+        .badge-secondary { background-color: #858796; }
+
+        .card-body .row h5 {
+            font-weight: 700;
+            color: #5a5c69;
+        }
+
+        .card-body .row .col-md-6 p {
+            color: #858796;
+            margin-bottom: .5rem;
+        }
+
+        .dropdown-menu {
+            box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15);
+            border: 1px solid #e3e6f0;
+        }
+
+        .dropdown-item {
+            color: #3a3b45;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fc;
+            color: #4e73df;
+        }
+
+        .modal-content {
+            border: 1px solid #e3e6f0;
+            border-radius: .35rem;
+            box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #e3e6f0;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #e3e6f0;
+        }
+
+        .pagination .page-link {
+            color: #4e73df;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #4e73df;
+            border-color: #4e73df;
+        }
+
+        .list-group-item {
+            border: 1px solid #e3e6f0;
+        }
+
+        .list-group-item.active {
+            background-color: #4e73df;
+            border-color: #4e73df;
+        }
+    </style>
+</head>
+<body></body>
+</html>

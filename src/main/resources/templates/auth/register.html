@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 培训管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            padding: 2rem 0;
+        }
+
+        .register-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .register-card h3 {
+            color: #4e73df;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-card p.text-muted {
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .form-floating {
+            margin-bottom: 1rem;
+        }
+
+        .form-floating .form-control {
+            height: 50px;
+            border-radius: 0.5rem;
+            border: 1px solid #e3e6f0;
+        }
+
+        .form-floating .form-control:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        .form-floating label {
+            color: #858796;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            border: none;
+            color: white;
+            height: 50px;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+            color: white;
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .icon-box i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e3e6f0;
+        }
+
+        .divider span {
+            padding: 0 1rem;
+            color: #858796;
+            font-size: 0.85rem;
+        }
+
+        .alert {
+            border-radius: 0.5rem;
+            border: none;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        a {
+            color: #4e73df;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        a:hover {
+            color: #224abe;
+            text-decoration: underline;
+        }
+
+        .form-check-label {
+            color: #858796;
+            font-size: 0.85rem;
+        }
+
+        .password-strength {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .password-match {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .valid {
+            color: #1cc88a;
+        }
+
+        .invalid {
+            color: #e74a3b;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <div class="text-center">
+            <div class="icon-box">
+                <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <h3>创建新账户</h3>
+            <p class="text-muted">注册成为学员，开启您的学习之旅</p>
+        </div>
+
+        <div th:if="${error}">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+
+        <form th:action="@{/register}" th:object="${user}" method="post">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="username" th:field="*{username}" 
+                               placeholder="用户名" required>
+                        <label for="username"><i class="bi bi-person me-1"></i>用户名</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="name" th:field="*{name}" 
+                               placeholder="真实姓名" required>
+                        <label for="name"><i class="bi bi-person-badge me-1"></i>真实姓名</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="password" th:field="*{password}" 
+                               placeholder="密码" required oninput="checkPasswordStrength(this.value)">
+                        <label for="password"><i class="bi bi-lock me-1"></i>密码</label>
+                        <div id="passwordStrength" class="password-strength"></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="confirmPassword" 
+                               placeholder="确认密码" required oninput="checkPasswordMatch()">
+                        <label for="confirmPassword"><i class="bi bi-lock-fill me-1"></i>确认密码</label>
+                        <div id="passwordMatch" class="password-match"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="tel" class="form-control" id="phone" th:field="*{phone}" 
+                               placeholder="手机号">
+                        <label for="phone"><i class="bi bi-telephone me-1"></i>手机号</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="email" class="form-control" id="email" th:field="*{email}" 
+                               placeholder="电子邮箱" required>
+                        <label for="email"><i class="bi bi-envelope me-1"></i>电子邮箱</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <select class="form-select" id="gender" th:field="*{gender}">
+                            <option value="">请选择性别</option>
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                            <option value="保密">保密</option>
+                        </select>
+                        <label for="gender"><i class="bi bi-gender-ambiguous me-1"></i>性别</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="idCard" th:field="*{idCard}" 
+                               placeholder="身份证号">
+                        <label for="idCard"><i class="bi bi-credit-card me-1"></i>身份证号</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-floating">
+                <input type="text" class="form-control" id="address" th:field="*{address}" 
+                       placeholder="家庭住址">
+                <label for="address"><i class="bi bi-house me-1"></i>家庭住址</label>
+            </div>
+
+            <div class="form-check mb-3 mt-3">
+                <input class="form-check-input" type="checkbox" id="agree" required>
+                <label class="form-check-label" for="agree">
+                    我已阅读并同意 <a href="#">用户协议</a> 和 <a href="#">隐私政策</a>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-register w-100" onclick="return validateForm()">
+                <i class="bi bi-person-plus me-2"></i>立即注册
+            </button>
+        </form>
+
+        <div class="divider">
+            <span>已有账户？</span>
+        </div>
+
+        <a th:href="@{/login}" class="btn btn-outline-primary w-100" style="height: 50px; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+            <i class="bi bi-box-arrow-in-right me-2"></i>立即登录
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function checkPasswordStrength(password) {
+            var strengthElement = document.getElementById('passwordStrength');
+            var strength = 0;
+            
+            if (password.length >= 6) strength++;
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+            if (password.length === 0) {
+                strengthElement.innerHTML = '';
+            } else if (strength <= 2) {
+                strengthElement.innerHTML = '<span class="invalid"><i class="bi bi-exclamation-circle"></i> 密码强度：弱</span>';
+            } else if (strength <= 3) {
+                strengthElement.innerHTML = '<span class="text-warning"><i class="bi bi-exclamation-triangle"></i> 密码强度：中</span>';
+            } else {
+                strengthElement.innerHTML = '<span class="valid"><i class="bi bi-check-circle"></i> 密码强度：强</span>';
+            }
+        }
+
+        function checkPasswordMatch() {
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirmPassword').value;
+            var matchElement = document.getElementById('passwordMatch');
+
+            if (confirmPassword.length === 0) {
+                matchElement.innerHTML = '';
+            } else if (password === confirmPassword) {
+                matchElement.innerHTML = '<span class="valid"><i class="bi bi-check-circle"></i> 密码匹配</span>';
+            } else {
+                matchElement.innerHTML = '<span class="invalid"><i class="bi bi-x-circle"></i> 密码不匹配</span>';
+            }
+        }
+
+        function validateForm() {
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('两次输入的密码不一致！');
+                return false;
+            }
+            
+            if (password.length < 6) {
+                alert('密码长度至少为6位！');
+                return false;
+            }
+            
+            return true;
+        }
+    </script>
+</body>
+</html>
