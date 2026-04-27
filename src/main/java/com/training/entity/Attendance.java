@@ -4,7 +4,8 @@ import javax.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "attendances")
+@Table(name = "attendances", 
+       uniqueConstraints = @UniqueConstraint(columnNames = {"enrollment_id", "schedule_id"}, name = "uk_attendance_enrollment_schedule"))
 public class Attendance {
 
     @Id
