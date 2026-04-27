@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -405,7 +405,7 @@
             <ul class="navbar-nav ml-auto">
                 <li class="nav-item dropdown no-arrow mx-1">
                     <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
-                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                       data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <i class="bi bi-bell fs-5"></i>
                         <span class="badge badge-danger badge-counter">3</span>
                     </a>
@@ -413,7 +413,7 @@
 
                 <li class="nav-item dropdown no-arrow mx-1">
                     <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button"
-                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                       data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <i class="bi bi-envelope fs-5"></i>
                         <span class="badge badge-danger badge-counter">5</span>
                     </a>
@@ -421,9 +421,9 @@
 
                 <div class="topbar-divider d-none d-sm-block"></div>
 
-                <li class="nav-item dropdown no-arrow">
+                <li class="nav-item dropdown no-arrow" sec:authorize="isAuthenticated()">
                     <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
-                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                       data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <span class="mr-2 d-none d-lg-inline text-gray-600 small" sec:authentication="name"></span>
                         <i class="bi bi-person-circle fs-3"></i>
                     </a>
@@ -651,7 +651,43 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function($) {
+            "use strict";
+
+            var $sidebar = $('.sidebar');
+            var $contentWrapper = $('#content-wrapper');
+            var $window = $(window);
+
+            function toggleSidebar() {
+                if ($window.width() < 768) {
+                    $sidebar.toggle();
+                }
+            }
+
+            function handleResize() {
+                if ($window.width() >= 768) {
+                    $sidebar.show();
+                    $contentWrapper.css('margin-left', '250px');
+                } else {
+                    $contentWrapper.css('margin-left', '0');
+                }
+            }
+
+            $('#sidebarToggleTop').on('click', function(e) {
+                e.preventDefault();
+                toggleSidebar();
+            });
+
+            $window.on('resize', function() {
+                handleResize();
+            });
+
+            handleResize();
+
+        })(jQuery);
+    </script>
 </body>
 </html>
