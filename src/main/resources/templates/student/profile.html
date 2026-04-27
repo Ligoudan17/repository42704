@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人信息 - 培训管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #858796;
+            --success-color: #1cc88a;
+            --info-color: #36b9cc;
+            --warning-color: #f6c23e;
+            --danger-color: #e74a3b;
+            --light-color: #f8f9fc;
+            --dark-color: #5a5c69;
+        }
+
+        body {
+            background-color: #f8f9fc;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            z-index: 1000;
+        }
+
+        .sidebar-brand {
+            height: 4.375rem;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            letter-spacing: .05rem;
+            color: #fff;
+            display: block;
+        }
+
+        .sidebar-brand-icon i {
+            font-size: 2rem;
+        }
+
+        .sidebar-divider {
+            margin: 0 1rem 1rem;
+            border-top: 1px solid rgba(255,255,255,.15);
+        }
+
+        .sidebar-heading {
+            text-align: left;
+            padding: 0 1rem;
+            font-weight: 800;
+            font-size: .65rem;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.4);
+            margin-bottom: .5rem;
+        }
+
+        .nav-item .nav-link {
+            color: rgba(255,255,255,.8);
+            padding: .75rem 1rem;
+            font-weight: 600;
+            border-radius: .35rem;
+            margin: 0 .5rem;
+        }
+
+        .nav-item .nav-link:hover,
+        .nav-item .nav-link.active {
+            color: #fff;
+            background-color: rgba(255,255,255,.1);
+        }
+
+        .nav-item .nav-link i {
+            margin-right: .5rem;
+            font-size: .85rem;
+        }
+
+        #content-wrapper {
+            background-color: #f8f9fc;
+            width: 100%;
+            overflow-x: hidden;
+            margin-left: 250px;
+        }
+
+        .topbar {
+            height: 4.375rem;
+            background-color: #fff;
+            box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+        }
+
+        .card {
+            border: 1px solid #e3e6f0;
+            border-radius: .35rem;
+            box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            padding: .75rem 1.25rem;
+            margin-bottom: 0;
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0;
+            font-weight: 700;
+            color: #4e73df;
+        }
+
+        .btn-primary {
+            background-color: #4e73df;
+            border-color: #4e73df;
+        }
+
+        .btn-primary:hover {
+            background-color: #224abe;
+            border-color: #224abe;
+        }
+
+        .text-primary { color: #4e73df !important; }
+        .text-success { color: #1cc88a !important; }
+        .text-info { color: #36b9cc !important; }
+        .text-warning { color: #f6c23e !important; }
+        .text-danger { color: #e74a3b !important; }
+
+        .table {
+            color: #5a5c69;
+        }
+
+        .table thead th {
+            border-bottom: 2px solid #e3e6f0;
+            font-weight: 700;
+            color: #4e73df;
+        }
+
+        .alert {
+            border-radius: .35rem;
+            border: none;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .form-floating {
+            margin-bottom: 1rem;
+        }
+
+        .form-floating .form-control {
+            height: 50px;
+            border-radius: 0.5rem;
+            border: 1px solid #e3e6f0;
+        }
+
+        .form-floating .form-control:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        .form-floating label {
+            color: #858796;
+        }
+
+        .form-select {
+            height: 50px;
+            border-radius: 0.5rem;
+            border: 1px solid #e3e6f0;
+        }
+
+        .form-select:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+        .dropdown-menu {
+            box-shadow: 0 .15rem 1.75rem 0 rgba(58,59,69,.15);
+            border: 1px solid #e3e6f0;
+        }
+
+        .dropdown-item {
+            color: #3a3b45;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fc;
+            color: #4e73df;
+        }
+
+        .avatar-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .info-card {
+            background-color: #fff;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e3e6f0;
+        }
+
+        .info-card h6 {
+            color: #858796;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-card p {
+            color: #5a5c69;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        .page-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #5a5c69;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #858796;
+            margin-bottom: 0;
+        }
+
+        .btn-lg {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <ul class="navbar-nav sidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" th:href="@{/student/dashboard}">
+                <div class="sidebar-brand-icon">
+                    <i class="bi bi-book-half"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">培训管理系统</div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/student/dashboard}">
+                    <i class="bi bi-house-door"></i>
+                    <span>学员中心</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">
+                学习管理
+            </div>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/student/courses}">
+                    <i class="bi bi-journal-bookmark"></i>
+                    <span>课程中心</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/student/courses/my}">
+                    <i class="bi bi-book"></i>
+                    <span>我的课程</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/student/schedule}">
+                    <i class="bi bi-calendar-week"></i>
+                    <span>课程表</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/student/attendance}">
+                    <i class="bi bi-check2-square"></i>
+                    <span>考勤管理</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/student/grades}">
+                    <i class="bi bi-bar-chart"></i>
+                    <span>成绩查询</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/student/certificates}">
+                    <i class="bi bi-award"></i>
+                    <span>我的证书</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">
+                个人中心
+            </div>
+
+            <li class="nav-item">
+                <a class="nav-link active" th:href="@{/student/profile}">
+                    <i class="bi bi-person"></i>
+                    <span>个人信息</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/student/change-password}">
+                    <i class="bi bi-key"></i>
+                    <span>修改密码</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider d-none d-md-block">
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="bi bi-bell fs-5"></i>
+                                <span class="badge badge-danger badge-counter">3</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button"
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="bi bi-envelope fs-5"></i>
+                                <span class="badge badge-danger badge-counter">5</span>
+                            </a>
+                        </li>
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small" sec:authentication="name"></span>
+                                <i class="bi bi-person-circle fs-3"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+                                 aria-labelledby="userDropdown">
+                                <a class="dropdown-item" th:href="@{/student/profile}">
+                                    <i class="bi bi-person fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    个人信息
+                                </a>
+                                <a class="dropdown-item" th:href="@{/student/change-password}">
+                                    <i class="bi bi-key fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    修改密码
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" th:href="@{/logout}">
+                                    <i class="bi bi-box-arrow-right fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    退出登录
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <span th:text="${success}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <span th:text="${error}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    <div class="page-header">
+                        <h1><i class="bi bi-person text-primary me-2"></i>个人信息</h1>
+                        <p>查看和管理您的个人信息</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="bi bi-person-circle me-2"></i>个人头像
+                                </div>
+                                <div class="card-body text-center py-4">
+                                    <div class="avatar-circle mb-3" th:text="${user.name != null} ? ${#strings.substring(user.name, 0, 1)} : '学'">学</div>
+                                    <h5 class="font-weight-bold" th:text="${user.name} ?: '学员姓名'">学员姓名</h5>
+                                    <p class="text-muted mb-3" th:text="${user.username} ?: '用户名'">用户名</p>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-primary" type="button">
+                                            <i class="bi bi-camera me-2"></i>更换头像
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <i class="bi bi-info-circle me-2"></i>账户信息
+                                </div>
+                                <div class="card-body">
+                                    <div class="info-card" style="padding: 1rem; margin-bottom: 0.5rem;">
+                                        <h6>用户名</h6>
+                                        <p th:text="${user.username} ?: '-'">-</p>
+                                    </div>
+                                    <div class="info-card" style="padding: 1rem; margin-bottom: 0.5rem;">
+                                        <h6>账户状态</h6>
+                                        <p>
+                                            <span class="badge badge-success" th:if="${user.enabled}">正常</span>
+                                            <span class="badge badge-danger" th:unless="${user.enabled}">禁用</span>
+                                        </p>
+                                    </div>
+                                    <div class="info-card" style="padding: 1rem; margin-bottom: 0.5rem;">
+                                        <h6>注册时间</h6>
+                                        <p th:text="${user.createdAt != null} ? ${#temporals.format(user.createdAt, 'yyyy-MM-dd HH:mm')} : '-'">-</p>
+                                    </div>
+                                    <div class="info-card" style="padding: 1rem;">
+                                        <h6>最后更新</h6>
+                                        <p th:text="${user.updatedAt != null} ? ${#temporals.format(user.updatedAt, 'yyyy-MM-dd HH:mm')} : '-'">-</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <span><i class="bi bi-pencil-square me-2"></i>编辑个人信息</span>
+                                </div>
+                                <div class="card-body">
+                                    <form th:action="@{/student/profile/update}" th:object="${user}" method="post">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="name" th:field="*{name}" 
+                                                           placeholder="真实姓名">
+                                                    <label for="name"><i class="bi bi-person-badge me-1"></i>真实姓名</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="gender" th:field="*{gender}">
+                                                        <option value="">请选择性别</option>
+                                                        <option value="男">男</option>
+                                                        <option value="女">女</option>
+                                                        <option value="保密">保密</option>
+                                                    </select>
+                                                    <label for="gender"><i class="bi bi-gender-ambiguous me-1"></i>性别</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-floating">
+                                                    <input type="tel" class="form-control" id="phone" th:field="*{phone}" 
+                                                           placeholder="手机号">
+                                                    <label for="phone"><i class="bi bi-telephone me-1"></i>手机号</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-floating">
+                                                    <input type="email" class="form-control" id="email" th:field="*{email}" 
+                                                           placeholder="电子邮箱">
+                                                    <label for="email"><i class="bi bi-envelope me-1"></i>电子邮箱</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="idCard" th:field="*{idCard}" 
+                                                           placeholder="身份证号">
+                                                    <label for="idCard"><i class="bi bi-credit-card me-1"></i>身份证号</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control" id="address" th:field="*{address}" 
+                                                           placeholder="家庭住址">
+                                                    <label for="address"><i class="bi bi-house me-1"></i>家庭住址</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-4 d-grid gap-2 d-md-flex justify-content-md-end">
+                                            <button type="button" class="btn btn-secondary me-md-2" onclick="window.location.href='/student/dashboard'">
+                                                <i class="bi bi-arrow-left me-2"></i>返回
+                                            </button>
+                                            <button type="submit" class="btn btn-primary btn-lg">
+                                                <i class="bi bi-check-circle me-2"></i>保存修改
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+</html>
